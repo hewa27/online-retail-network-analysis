@@ -12,6 +12,8 @@ Online retail businesses can benefit from understanding which products customers
 
 Exploring product co-purchase patterns, identifying products that occupy significant positions in the network, and identifying product groups with related purchasing patterns are the primary goals of this project. The analysis looks at how these results might help businesses with marketing plans, product recommendations, and other cross-selling opportunities.
 
+# Setup code
+
 ## Data Source
 
 The Online Retail dataset is publicly available through the UCI Machine Learning Repository, contributed by Daqing Chen from London South Bank University in 2015. The data was collected through actual sales transactions from a UK-based online retail company between December 2010 and December 2011. It contains 541,909 records, including product names, product IDs, transaction IDs, quantities, prices, and purchase dates. I plan to use this information to create a product co-purchasing network. The nodes will represent individual products, and the ties will represent products purchased together in the same transaction.
@@ -34,7 +36,7 @@ retail <- read_excel("Online Retail 2.xlsx")
 
 ```{r}
 # Remove missing values and invalid transactions
-retail_clean <- retail %>%
+data_clean <- retail %>%
   filter(
     !is.na(StockCode), # missing values
     !is.na(Description), # missing product discriptions
@@ -43,6 +45,24 @@ retail_clean <- retail %>%
 ```
 
 ## Purchase Frequency Threshold
+
+```{r}
+# Count the number of purchases for each product
+product_frequency <- data_clean %>%
+  group_by(StockCode) %>%
+  summarise(purchases = n_distinct(InvoiceNo))
+
+# Select products purchased at least 500 times
+selected_products <- product_frequency %>%
+  filter(purchases >= 500)
+
+# Keeping only the selected products
+retail_filtered <- data_clean %>%
+  filter(StockCode %in% selected_products$StockCode)
+
+nrow(selected_products)
+
+```
 
 ## Network Construction
 
