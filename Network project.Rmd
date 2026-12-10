@@ -1,0 +1,38 @@
+---
+title: "Exploring Product Co-Purchasing Patterns and Cross-Selling Opportunities in Online Retail"
+author: "Hewa Abeywardhana"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+# Narrative Summary
+
+# Data Description and Setup
+
+## Data Source
+
+## Packages
+
+## Data Cleaning
+
+## Purchase Frequency Threshold
+
+## Network Construction
+
+# Network Visualization
+
+# Network Analysis
+
+## Network Cohesion
+
+## Centrality
+
+## Co-Purchasing Relationships
+
+## Community Detection
+
+# Final Summary
+
+# References
