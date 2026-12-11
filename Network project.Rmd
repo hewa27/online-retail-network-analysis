@@ -99,6 +99,27 @@ ecount(N)
 
 # Network Visualization
 
+
+```{r, fig.width=15, fig.height=12}
+# Select stronger co-purchasing relationships
+g_plot <- delete_edges(N, E(N)[weight < 350])
+
+# Remove isolated nodes
+g_plot <- delete_vertices(g_plot, V(g_plot)[degree(g_plot) == 0])
+
+# Plot the network
+set.seed(123)
+plot(g_plot,
+     layout = layout_with_kk(g_plot, weights = NA, maxiter = 4000),
+     vertex.size = 4,
+     vertex.color = "mediumblue",
+     vertex.label = NA,
+     edge.color = "gray30",
+     edge.width = 0.7,
+     main = "Product Co-Purchasing Network")
+```
+
+
 # Network Analysis
 
 ## Network Cohesion
