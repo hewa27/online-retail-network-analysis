@@ -40,8 +40,8 @@ data_clean <- retail %>%
   filter(
     !is.na(StockCode), # missing values
     !is.na(Description), # missing product discriptions
-    Quantity > 0, UnitPrice > 0,
-    Description != "DOTCOM POSTAGE") # remove negative quantities and prices
+    Quantity > 0, UnitPrice > 0, # remove negative quantities and
+    Description != "DOTCOM POSTAGE")  prices
 
 ```
 
