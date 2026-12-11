@@ -135,6 +135,29 @@ There are 17,573 connections and 188 products in the network. approximately ever
 
 ## Centrality
 
+```{r}
+# Calculate centrality measures
+centrality <- data.frame(
+  Product = V(N)$label,
+  Degree = degree(N),
+  Strength = strength(N),
+  Betweenness = betweenness(N, weights = 1 / E(N)$weight))
+
+# Select the top 10 products by strength
+top10 <- centrality %>%
+  arrange(desc(Strength)) %>%
+  head(10)
+top10
+
+# Plot the top 10 products
+ggplot(top10, aes(x = reorder(Product, Strength), y = Strength)) +
+  geom_col(fill = "lightblue") +
+  coord_flip() +
+  labs(title = "Top 10 Products by Strength",
+       x = "Product", y = "Strength") +
+  theme_minimal()
+```
+
 ## Co-Purchasing Relationships
 
 ## Community Detection
