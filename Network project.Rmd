@@ -66,6 +66,37 @@ nrow(selected_products)
 
 ## Network Construction
 
+```{r}
+# Keep unique transaction-product pairs
+transactions <- retail_filtered %>% distinct(InvoiceNo, StockCode)
+
+# Create a two mode matrix
+M <- table(transactions$InvoiceNo, transactions$StockCode)
+
+# Convert to a one mode product matrix
+product_matrix <- t(M) %*% M
+
+# Create an undirected weighted network
+N <- graph_from_adjacency_matrix(product_matrix, mode = "undirected",
+  weighted = TRUE,
+  diag = FALSE)
+
+# Add product names and revenue
+product_info <- retail_filtered %>%
+  group_by(StockCode) %>%
+  summarise(Description = first(Description),
+    Revenue = sum(Quantity * UnitPrice))
+
+V(N)$label <- product_info$Description[
+  match(V(N)$name, product_info$StockCode)]
+V(N)$revenue <- product_info$Revenue[
+  match(V(N)$name, product_info$StockCode)]
+
+# Count nodes and edges
+vcount(N)
+ecount(N)
+```
+
 # Network Visualization
 
 # Network Analysis
