@@ -122,7 +122,16 @@ plot(g_plot,
 
 # Network Analysis
 
-## Network Cohesion
+```{r}
+vcount(N) # Number of nodes (Total number of products)
+ecount(N) # Number of edges
+edge_density(N) # Network density
+components(N)$no # Number of components
+mean(degree(N)) # Average number of connections per product
+transitivity(N, type = "global")
+```
+
+There are 17,573 connections and 188 products in the network. approximately every product has been bought alongside every other product at least once, as indicated by the density of approximately 1. Each product is connected to an average of 187 other items, and the network consists of a single connected component. The strong clustering value demonstrates how closely related the products are. Although not all connections are equally strong, the network has a very high level of cohesiveness overall.
 
 ## Centrality
 
