@@ -40,8 +40,8 @@ data_clean <- retail %>%
   filter(
     !is.na(StockCode), # missing values
     !is.na(Description), # missing product discriptions
-    Quantity > 0, UnitPrice > 0, # remove negative quantities and
-    Description != "DOTCOM POSTAGE")  prices
+    Quantity > 0, UnitPrice > 0, # remove negative quantities and prices
+    grepl("^[0-9]", StockCode)) # Exclude non-product transactions
 
 ```
 
@@ -132,7 +132,7 @@ mean(degree(N)) # Average number of connections per product
 transitivity(N, type = "global")
 ```
 
-There are 17,573 connections and 188 products in the network. approximately every product has been bought alongside every other product at least once, as indicated by the density of approximately 1. Each product is connected to an average of 187 other items, and the network consists of a single connected component. The strong clustering value demonstrates how closely related the products are. Although not all connections are equally strong, the network has a very high level of cohesiveness overall.
+There are 17,205 connections and 186 products in the network. approximately every product has been bought alongside every other product at least once, as indicated by the density of 1. Each product is connected to an average of 185 other items, and the network consists of a single connected component. The clustering coefficient of 1 also shows that the products are highly interconnected. Although not all connections are equally strong, the network has a very high level of cohesiveness overall.
 
 ## Centrality
 
@@ -160,6 +160,21 @@ ggplot(top10, aes(x = reorder(Product, Strength), y = Strength)) +
 ```
 
 ## Co-Purchasing Relationships
+
+```{r}
+# Extracts connections between products
+product_pairs <- igraph::as_data_frame(N, what = "edges")
+
+# Replace product codes with product name
+product_pairs$from <- V(N)[product_pairs$from]$label
+product_pairs$to <- V(N)[product_pairs$to]$label
+
+# Top 10 strongest connections
+top_pairs <- product_pairs %>%
+  arrange(desc(weight)) %>%
+  head(10)
+top_pairs
+```
 
 ## Community Detection
 
