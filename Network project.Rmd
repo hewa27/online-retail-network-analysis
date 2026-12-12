@@ -19,7 +19,7 @@ Exploring product co-purchase patterns, identifying products that occupy signifi
 
 ## Data Source
 
-The Online Retail dataset is publicly available through the UCI Machine Learning Repository, contributed by Daqing Chen from London South Bank University in 2015. The data was collected through actual sales transactions from a UK-based online retail company between December 2010 and December 2011. It contains 541,909 records, including product names, product IDs, transaction IDs, quantities, prices, and purchase dates. I plan to use this information to create a product co-purchasing network. The nodes will represent individual products, and the ties will represent products purchased together in the same transaction.
+The Online Retail dataset is publicly available through the UCI Machine Learning Repository, contributed by Daqing Chen from London South Bank University in 2015. The data was collected through actual sales transactions from a UK-based online retail company between December 2010 and December 2011. It contains 541,909 records, including product names, product IDs, transaction IDs, quantities, prices, and purchase dates. This information is used to create a product co-purchasing network. The nodes represent individual products, and the edges represent products purchased together in the same transaction. Edge weights represent the number of transactions in which two products were purchased together.
 
 Dataset link: https://archive.ics.uci.edu/dataset/352/online+retail
 
@@ -103,6 +103,7 @@ ecount(N)
 
 # Network Visualization
 
+The following plot was created using small circular nodes, thin gray edges, and the Kamada-Kawai layout to make the network easier to understand. Connections with an edge weight below 350 and product labels were removed to reduce overcrowding.
 
 ```{r, fig.width=15, fig.height=12}
 # Select stronger co-purchasing relationships
@@ -122,7 +123,7 @@ plot(g_plot,
      edge.width = 0.7,
      main = "Product Co-Purchasing Network")
 ```
-The network plot shows products that were purchased together in at least 350 transactions. The large cluster shows products with many strong co-purchasing relationships, while the smaller groups show products that are frequently purchased together but have fewer strong connections with other products.
+The large cluster shows products with many strong co-purchasing relationships, while the smaller groups show products that are frequently purchased together but have fewer strong connections with other products.
 
 # Network Analysis
 
@@ -135,9 +136,11 @@ mean(degree(N)) # Average number of connections per product
 transitivity(N, type = "global")
 ```
 
-There are 17,205 connections and 186 products in the network. approximately every product has been bought alongside every other product at least once, as indicated by the density of 1. Each product is connected to an average of 185 other items, and the network consists of a single connected component. The clustering coefficient of 1 also shows that the products are highly interconnected. Although not all connections are equally strong, the network has a very high level of cohesiveness overall.
+There are 17,205 connections and 186 products in the network. The density of 1 indicates that every product in the selected network has been purchased together with every other product at least once. Each product is connected to an average of 185 other items, and the network consists of a single connected component. The clustering coefficient of 1 also shows that the products are highly interconnected. Although not all connections are equally strong, the network has a very high level of cohesiveness overall.
 
 ## Centrality
+
+Since all products have the same degree, network strength was used to identify the most important products based on their overall co purchasing relationships.
 
 ```{r}
 # Calculate centrality measures
@@ -213,6 +216,10 @@ community_products %>%
 
 ```
 
+Both Louvain and Fast Greedy identified four communities, with modularity scores of 0.077 and 0.079, respectively. The low modularity scores suggest that the communities are not strongly separated.
+
+The following plot was created using four different colors to distinguish the product communities. Node sizes represent product strength, with larger nodes indicating products with stronger overall co-purchasing relationships.
+
 ```{r, fig.width=15, fig.height=12}
 V(N)$community <- membership(louvain)
 V(g_plot)$community <- V(N)[V(g_plot)$name]$community
@@ -225,7 +232,7 @@ set.seed(123)
 plot(g_plot,
      layout = layout_with_kk(g_plot, weights = NA),
      vertex.color = colors[V(g_plot)$community],
-     vertex.size = 4,
+     vertex.size = strength(N)[V(g_plot)$name] / 4000,
      vertex.label = NA,
      edge.color = "gray40",
      main = "Product Communities")
@@ -237,7 +244,7 @@ legend("topleft",
 
 ```
 
-The network plot shows four product communities, represented by different colors. Some communities have stronger connections within their own group, while others are closely connected to different communities. This suggests that customers tend to purchase similar products together but also buy products across different categories.
+The network plot shows four product communities, represented by different colors. Larger nodes represent products with higher network strength, meaning they are more frequently purchased with other products. Some communities have stronger connections within their own group, while others are closely connected to different communities. This suggests that customers tend to purchase similar products together but also buy products across different categories.
 
 # Summary
 
@@ -251,4 +258,4 @@ Some purchasing trends may have been missed because this research only looks at 
 
 - Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://archive.ics.uci.edu/dataset/352/online+retail
 - igraph. Community detection using the Louvain algorithm. https://r.igraph.org/reference/cluster_louvain.html
-igraph. (n.d.). Community detection using the Fast Greedy algorithm. https://r.igraph.org/reference/cluster_fast_greedy.html
+- igraph. (n.d.). Community detection using the Fast Greedy algorithm. https://r.igraph.org/reference/cluster_fast_greedy.html
