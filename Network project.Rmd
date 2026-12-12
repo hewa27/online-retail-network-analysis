@@ -122,7 +122,7 @@ plot(g_plot,
      edge.width = 0.7,
      main = "Product Co-Purchasing Network")
 ```
-
+The network plot shows products that were purchased together in at least 350 transactions. The large cluster shows products with many strong co-purchasing relationships, while the smaller groups show products that are frequently purchased together but have fewer strong connections with other products.
 
 # Network Analysis
 
@@ -162,6 +162,8 @@ ggplot(top10, aes(x = reorder(Product, Strength), y = Strength)) +
   theme_minimal()
 ```
 
+The graph shows the top 10 products with the highest network strength. The Jumbo Bag Red Retrospot has the highest strength, followed by the Lunch Bag Red Retrospot and the White Hanging Heart T-Light Holder. The majority of the top 10 products are bags, suggesting that they are frequently purchased with other goods and may offer good cross-selling opportunities.
+
 ## Co-Purchasing Relationships
 
 ```{r}
@@ -178,6 +180,8 @@ top_pairs <- product_pairs %>%
   head(10)
 top_pairs
 ```
+
+With 825 shared transactions, the Jumbo Bag Pink Polkadot and Jumbo Bag Red Retrospot have the strongest connection. Bags, teacups, and alarm clocks are a few similar products with varied colors or designs that make up the majority of the top product pairings. This implies that consumers frequently buy different versions of the same product at the same time, opening up possibilities for product bundles and offers.
 
 ## Community Detection
 
@@ -235,7 +239,7 @@ legend("topleft",
 
 The network plot shows four product communities, represented by different colors. Some communities have stronger connections within their own group, while others are closely connected to different communities. This suggests that customers tend to purchase similar products together but also buy products across different categories.
 
-# Final Summary
+# Summary
 
 The findings demonstrate that consumers frequently purchase similar products together, especially products with different colors and designs. Some items have stronger connections than others, regardless the network's high degree of connectivity. The Jumbo Bag Red Retrospot has the highest network strength, and its strongest connection is with the Jumbo Bag Pink Polkadot, which was purchased together with it in 825 transactions. Four communities were found using both community detection techniques. The low modularity scores, yet, indicate that consumers also regularly buy products from different groups.
 
