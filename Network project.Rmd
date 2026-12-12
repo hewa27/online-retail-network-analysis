@@ -178,6 +178,34 @@ top_pairs
 
 ## Community Detection
 
+```{r}
+set.seed(123)
+louvain <- cluster_louvain(N)
+fast_greedy <- cluster_fast_greedy(N)
+
+# Compare the number of communities
+length(louvain)
+length(fast_greedy)
+
+# Compare modularity
+modularity(louvain)
+modularity(fast_greedy)
+
+# Identify products in each community
+community_products <- data.frame(
+  Community = membership(louvain), Product = V(N)$label,
+  Strength = strength(N))
+
+# Arrange products by community and strength
+community_products <- community_products %>%
+  arrange(Community, desc(Strength))
+
+# Show the top 5 products in each community
+community_products %>%
+  group_by(Community) %>% slice_head(n = 5)
+
+```
+
 # Final Summary
 
 # References
